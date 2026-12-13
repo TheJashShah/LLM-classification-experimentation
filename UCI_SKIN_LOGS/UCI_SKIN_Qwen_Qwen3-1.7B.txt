@@ -1,0 +1,64 @@
+OK   https://archive.ics.uci.edu
+OK   https://www.openml.org
+OK   https://www.google.com
+    B   G    R  label
+0  74  85  123      1
+1  73  84  122      1
+2  72  83  121      1
+3  70  81  119      1
+4  70  81  119      1
+label
+non-skin    194198
+skin         50859
+Name: count, dtype: int64
+Index(['B', 'G', 'R', 'label'], dtype='str')
+(245057, 4)
+(51444, 4)
+label
+non-skin    36790
+skin        14654
+Name: count, dtype: int64
+You classify the color of a single image pixel as skin or non-skin.
+Colors are 8-bit values from 0 to 255. Below are the color statistics of reference pixels for each option.
+
+A. skin pixel
+ blue: mean=106.9, std=41.5, median=107.0, min=27.0, max=225.0
+ green: mean=140.5, std=35.4, median=142.0, min=56.0, max=230.0
+ red: mean=197.3, std=36.7, median=206.0, min=106.0, max=255.0
+
+B. non-skin pixel
+ blue: mean=110.0, std=68.8, median=107.0, min=0.0, max=255.0
+ green: mean=114.4, std=63.9, median=113.0, min=0.0, max=255.0
+ red: mean=113.8, std=75.7, median=106.0, min=0.0, max=255.0
+
+Given a new pixel, answer with the letter of the most likely option (A or B) only.
+
+Pixel color: blue=14, green=56, red=39
+Which option is this pixel? Answer A or B.
+Logging to: /data/UCI_SKIN_Qwen_Qwen3-1.7B.txt
+letter token ids:  [[32], [33]] ['A', 'B']
+top-5 next tokens: ['B', 'A', 'C', 'ĠB', 'D']
+true=skin     P(A)=0.002 P(B)=0.998 mass=1.000
+true=skin     P(A)=0.438 P(B)=0.562 mass=1.000
+true=skin     P(A)=0.001 P(B)=0.999 mass=1.000
+true=skin     P(A)=0.000 P(B)=1.000 mass=1.000
+true=skin     P(A)=0.148 P(B)=0.852 mass=1.000
+true=skin     P(A)=0.000 P(B)=1.000 mass=1.000
+true=skin     P(A)=0.000 P(B)=1.000 mass=1.000
+true=skin     P(A)=0.000 P(B)=1.000 mass=1.000
+true=skin     P(A)=0.002 P(B)=0.998 mass=1.000
+true=skin     P(A)=0.000 P(B)=1.000 mass=1.000
+Saved per-row predictions to: /data/UCI_SKIN_Qwen_Qwen3-1.7B_predictions.csv
+skin=A order  acc=0.714 bal_acc=0.520 F1(skin)=0.120 AUROC=0.667
+skin=B order  acc=0.598 bal_acc=0.672 F1(skin)=0.545 AUROC=0.828
+averaged      acc=0.760 bal_acc=0.747 F1(skin)=0.630 AUROC=0.770
+confusion matrix (rows true non-skin/skin, cols pred):
+ [[8572 2466]
+ [1241 3155]]
+GaussianNB 0.928226654269534
+LogisticRegression 0.8635924004609108
+AUROC log-odds avg: 0.8199794868615836
+acc @ log-odds>0 threshold: 0.7537903330309705
+bal_acc @ log-odds>0 threshold: 0.7343760021011047
+1.7B log-odds avg AUROC: 0.8199794868615836
+order agreement (corr): 0.14130384782265606

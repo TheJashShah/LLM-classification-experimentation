@@ -1,0 +1,12 @@
+{
+  "data_file": "/data/cs-training.csv",
+  "model": "Qwen/Qwen3-8B",
+  "batch_size": 32,
+  "seed": 0,
+  "eval_positive_rows": 2000,
+  "eval_negative_rows": 2000,
+  "use_all_rows": false,
+  "train_rows": 104573,
+  "test_rows": 44818,
+  "eval_rows": 4000
+}

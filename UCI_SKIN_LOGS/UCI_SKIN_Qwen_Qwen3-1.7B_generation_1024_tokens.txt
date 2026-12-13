@@ -1,0 +1,52 @@
+Logging to: /data/UCI_SKIN_Qwen_Qwen3-1.7B_generation_1024_tokens.txt
+Prediction CSV: /data/UCI_SKIN_Qwen_Qwen3-1.7B_generation_predictions_1024_tokens.csv
+Model: Qwen/Qwen3-1.7B
+Data file: /data/Skin_NonSkin.txt
+Configuration: N_ROWS=100, THINK_BUDGET=1024, ANSWER_TOKENS=5, SKIN_FIRST=True, BATCH=8, QUANTIZED=False
+test rows: 100  skin: 26  non-skin: 74
+</think> token id: 151668
+first raw answers: ['skin', 'skin', 'non-skin', 'skin', 'skin', 'non-skin', 'skin', 'skin']
+
+--- Ablation 1: no thinking ---
+unparsed answers: 0
+accuracy: 0.5 | majority-class baseline: 0.74
+balanced accuracy: 0.438 | F1(skin): 0.242
+confusion matrix (rows true non-skin/skin, cols pred):
+ [[42 32]
+ [18  8]]
+first raw answers: ['skin\n\nThe pixel has', 'The pixel has a red', 'non-skin', 'non-skin', 'non-skin', 'non-skin', 'non-skin', 'non-skin']
+thinking tokens: mean 620.2 median 588 max 1024
+cut off by the 1024-token budget: 22/100
+
+--- Ablation 2: thinking ---
+unparsed answers: 15
+accuracy: 0.63 | majority-class baseline: 0.74
+balanced accuracy: 0.451 | F1(skin): 0.098
+confusion matrix (rows true non-skin/skin, cols pred):
+ [[61 13]
+ [24  2]]
+
+example reasoning (first row):
+ <think>
+Okay, let's see. I need to determine if a pixel with blue=61, green=158, red=61 is skin or non-skin. The color statistics are given for both classes.
+
+First, I'll check the blue value. For skin pixels, the mean is 106.9 and standard deviation 41.5. The given blue is 61, which is below the mean. For non-skin, the blue mean is 110.0, so 61 is even lower. That's a problem because skin pixels have a higher blue value on average.
+
+Next, the green value. Skin's green mean is 140.5, and the given green is 158, which is above the mean. Non-skin's green mean is 114.4, so 158 is higher than that. So green is higher for skin than non-skin.
+
+Red value: Skin's red mean is 197.3, but the given red
+rows where the two answers differ: 45
+no thinking correct, thinking wrong: 16
+no thinking wrong, thinking correct: 29
+Saved per-row generation results to: /data/UCI_SKIN_Qwen_Qwen3-1.7B_generation_predictions_1024_tokens.csv
+          B  ...                                          reasoning
+187184   61  ...  <think>\nOkay, let's see. I need to determine ...
+131623  115  ...  <think>\nOkay, let's see. I need to determine ...
+54369   170  ...  <think>\nOkay, let's see. I need to determine ...
+78679    33  ...  <think>\nOkay, let's see. I need to determine ...
+119258   39  ...  <think>\nOkay, let's see. I need to determine ...
+
+[5 rows x 12 columns]
+ng:   8%|▊         | 1/13 [00:02<00:25,  2.15s/it]no thinking:  15%|█▌        | 2/13 [00:02<00:10,  1.01it/s]no thinking:  23%|██▎       | 3/13 [00:02<00:06,  1.62it/s]no thinking:  31%|███       | 4/13 [00:02<00:03,  2.26it/s]no thinking:  38%|███▊      | 5/13 [00:02<00:02,  2.91it/s]no thinking:  46%|████▌     | 6/13 [00:03<00:01,  3.52it/s]no thinking:  54%|█████▍    | 7/13 [00:03<00:01,  4.03it/s]no thinking:  62%|██████▏   | 8/13 [00:03<00:01,  4.46it/s]no thinking:  69%|██████▉   | 9/13 [00:03<00:00,  4.81it/s]no thinking:  77%|███████▋  | 10/13 [00:03<00:00,  5.06it/s]no thinking:  85%|████████▍ | 11/13 [00:03<00:00,  5.26it/s]no thinking:  92%|█████████▏| 12/13 [00:04<00:00,  5.38it/s]no thinking: 100%|██████████| 13/13 [00:04<00:00,  5.65it/s]no thinking: 100%|██████████| 13/13 [00:04<00:00,  3.09it/s]
+thinking:   0%|          | 0/13 [00:00<?, ?it/s]thinking:   8%|▊         | 1/13 [00:38<07:42, 38.50s/it]thinking:  15%|█▌        | 2/13 [01:17<07:05, 38.66s/it]thinking:  23%|██▎       | 3/13 [01:56<06:29, 38.98s/it]thinking:  31%|███       | 4/13 [02:35<05:49, 38.81s/it]thinking:  38%|███▊      | 5/13 [03:14<05:13, 39.15s/it]thinking:  46%|████▌     | 6/13 [03:53<04:33, 39.05s/it]thinking:  54%|█████▍    | 7/13 [04:32<03:54, 39.03s/it]thinking:  62%|██████▏   | 8/13 [05:11<03:14, 38.94s/it]thinking:  69%|██████▉   | 9/13 [05:50<02:35, 38.99s/it]thinking:  77%|███████▋  | 10/13 [06:19<01:48, 36.01s/it]thinking:  85%|████████▍ | 11/13 [06:58<01:13, 36.72s/it]thinking:  92%|█████████▏| 12/13 [07:36<00:37, 37.31s/it]thinking: 100%|██████████| 13/13 [07:52<00:00, 30.57s/it]thinking: 100%|██████████| 13/13 [07:52<00:00, 36.31s/it]
+answers:   0%|          | 0/13 [00:00<?, ?it/s]answers:   8%|▊         | 1/13 [00:00<00:04,  2.46it/s]answers:  15%|█▌        | 2/13 [00:00<00:04,  2.61it/s]answers:  23%|██▎       | 3/13 [00:01<00:03,  2.54it/s]answers:  31%|███       | 4/13 [00:01<00:03,  2.52it/s]answers:  38%|███▊      | 5/13 [00:01<00:03,  2.50it/s]answers:  46%|████▌     | 6/13 [00:02<00:02,  2.49it/s]answers:  54%|█████▍    | 7/13 [00:02<00:02,  2.48it/s]answers:  62%|██████▏   | 8/13 [00:03<00:02,  2.47it/s]answers:  69%|██████▉   | 9/13 [00:03<00:01,  2.46it/s]answers:  77%|███████▋  | 10/13 [00:03<00:01,  2.68it/s]answers:  85%|████████▍ | 11/13 [00:04<00:00,  2.61it/s]answers:  92%|█████████▏| 12/13 [00:04<00:00,  2.56it/s]answers: 100%|██████████| 13/13 [00:04<00:00,  3.07it/s]answers: 100%|██████████| 13/13 [00:04<00:00,  2.65it/s]
